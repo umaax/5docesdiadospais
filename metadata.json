@@ -1,0 +1,6 @@
+{
+  "name": "Quiz de Conversão - 5 Doces Dia dos Pais",
+  "description": "Ecossistema completo de quiz de alta conversão, página de vendas persuasiva, recuperação de carrinho via push e automação de e-mail remarketing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
