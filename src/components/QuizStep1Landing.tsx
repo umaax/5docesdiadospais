@@ -40,6 +40,7 @@ export const QuizStep1Landing: React.FC<QuizStep1LandingProps> = ({ onStartQuiz 
           alt="Caixa presenteável de doces artesanais irresistíveis para o Dia dos Pais"
           className="w-full h-60 sm:h-72 object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
           loading="eager"
+          referrerPolicy="no-referrer"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#2B160F] via-[#2B160F]/40 to-transparent flex flex-col justify-end p-5">
           <div className="flex items-center gap-2 text-amber-300 text-xs font-extrabold uppercase tracking-wider mb-1">

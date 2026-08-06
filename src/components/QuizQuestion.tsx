@@ -118,7 +118,7 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
             </p>
           </div>
 
-          {/* 2 Detailed Social Proof Testimonial Cards */}
+          {/* 3 Detailed Social Proof Testimonial Cards */}
           <div className="space-y-4">
             {/* Testimonial 1: Vanessa M. */}
             <div className="bg-white border-2 border-amber-300/80 rounded-2xl p-4 shadow-md space-y-3 relative overflow-hidden">
@@ -128,6 +128,7 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
                     src={ASSETS.vanessaAvatar}
                     alt="Vanessa M."
                     className="w-12 h-12 rounded-full object-cover border-2 border-amber-400 shadow-xs"
+                    referrerPolicy="no-referrer"
                   />
                   <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
                 </div>
@@ -174,6 +175,7 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
                     src={ASSETS.fernandaAvatar}
                     alt="Fernanda S."
                     className="w-12 h-12 rounded-full object-cover border-2 border-amber-400 shadow-xs"
+                    referrerPolicy="no-referrer"
                   />
                   <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
                 </div>
@@ -208,6 +210,53 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
                 <div className="bg-stone-800/80 p-2 rounded-lg text-xs font-sans text-stone-200 flex items-center justify-between">
                   <span className="font-medium">💬 "Clientes amaram as embalagens kraft presenteáveis!"</span>
                   <span className="text-emerald-400 font-bold shrink-0 text-[11px]">⚡ +R$980,00</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Testimonial 3: Camila R. */}
+            <div className="bg-white border-2 border-amber-300/80 rounded-2xl p-4 shadow-md space-y-3 relative overflow-hidden">
+              <div className="flex items-start gap-3">
+                <div className="relative shrink-0">
+                  <img
+                    src={ASSETS.socialProof3Avatar}
+                    alt="Camila R."
+                    className="w-12 h-12 rounded-full object-cover border-2 border-amber-400 shadow-xs"
+                    referrerPolicy="no-referrer"
+                  />
+                  <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-sm font-bold text-[#2B160F] font-poppins">Camila R.</h4>
+                    <div className="flex text-amber-400">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-[11px] font-semibold text-stone-500">Mãe e Confeiteira • Curitiba, PR</p>
+                  <span className="inline-block mt-1 px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold rounded-md border border-emerald-200">
+                    ✓ R$ 1.320,00 em Encomendas Garantidas
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-xs text-stone-800 italic leading-relaxed font-medium bg-amber-50/50 p-3 rounded-xl border border-amber-200/60">
+                “O modelo de mensagem pronta de WhatsApp é surreal. Enviei no grupo da família e das mães da escola e em 2 horas já tinha fechado 15 kits do Dia dos Pais com pagamento antecipado no PIX!”
+              </p>
+
+              {/* Mockup Preview Area for Camila */}
+              <div className="bg-stone-900 border border-stone-800 rounded-xl p-3 text-white space-y-2 shadow-inner">
+                <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400">
+                  <span className="flex items-center gap-1">
+                    <MessageSquareCode className="w-3 h-3" /> PIX Recebido • Notificação
+                  </span>
+                  <span className="text-stone-400">Hoje, 10:15</span>
+                </div>
+                <div className="bg-stone-800/80 p-2 rounded-lg text-xs font-sans text-stone-200 flex items-center justify-between">
+                  <span className="font-medium">💬 "15 Kits Degustação confirmados com sinal!"</span>
+                  <span className="text-emerald-400 font-bold shrink-0 text-[11px]">⚡ +R$1.320,00</span>
                 </div>
               </div>
             </div>

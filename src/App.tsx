@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { DEFAULT_CHECKOUT_URL, DEFAULT_OFFER_DEADLINE } from './config';
+import { DEFAULT_CHECKOUT_URL, DEFAULT_PREMIUM_CHECKOUT_URL, DEFAULT_OFFER_DEADLINE } from './config';
 import { QuizAnswers } from './types';
 import { QUIZ_QUESTIONS } from './data/quizData';
 import { HeaderBanner } from './components/HeaderBanner';
@@ -9,9 +9,6 @@ import { AwarenessModal } from './components/AwarenessModal';
 import { ProcessingScreen } from './components/ProcessingScreen';
 import { QuizResult } from './components/QuizResult';
 import { OfferSection } from './components/OfferSection';
-import { PushNotificationSystem } from './components/PushNotificationSystem';
-import { EmailRemarketingDrawer } from './components/EmailRemarketingDrawer';
-import { AdminToolbar } from './components/AdminToolbar';
 import {
   getStoredAnswers,
   saveStoredAnswers,
@@ -23,27 +20,25 @@ import {
 import { analytics } from './utils/analytics';
 
 export default function App() {
-  const [checkoutUrl, setCheckoutUrl] = useState<string>(DEFAULT_CHECKOUT_URL);
-  const [offerDeadline, setOfferDeadline] = useState<string>(DEFAULT_OFFER_DEADLINE);
+  const [checkoutUrl] = useState<string>(DEFAULT_CHECKOUT_URL);
+  const [premiumCheckoutUrl] = useState<string>(DEFAULT_PREMIUM_CHECKOUT_URL);
+  const [offerDeadline] = useState<string>(DEFAULT_OFFER_DEADLINE);
 
   // State management
   const [step, setStep] = useState<number>(0);
   const [answers, setAnswers] = useState<QuizAnswers>({ salesChannels: [] });
   const [showAwareness, setShowAwareness] = useState<boolean>(false);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
-  const [isEmailDrawerOpen, setIsEmailDrawerOpen] = useState<boolean>(false);
 
   const offerRef = useRef<HTMLDivElement>(null);
 
   // Initialization
   useEffect(() => {
     captureAndStoreUtms();
-    const storedAns = getStoredAnswers();
-    const storedSt = getStoredStep();
-    if (storedAns) setAnswers(storedAns);
-    if (storedSt && storedSt > 0 && storedSt <= 6) setStep(storedSt);
-
-    analytics.track('quiz_view', { initialStep: storedSt || 0 });
+    clearStoredProgress();
+    setStep(0);
+    setAnswers({ salesChannels: [] });
+    analytics.track('quiz_view', { initialStep: 0 });
   }, []);
 
   // Save changes
@@ -117,16 +112,10 @@ export default function App() {
     }
   };
 
-  const handleResetQuiz = () => {
-    clearStoredProgress();
-    setAnswers({ salesChannels: [] });
-    changeStep(0);
-  };
-
   const currentQuestionData = QUIZ_QUESTIONS.find((q) => q.id === step);
 
   return (
-    <div className="min-h-screen bg-[#FFF7ED] text-[#2B160F] flex flex-col font-sans pb-16 selection:bg-[#F05A28] selection:text-white">
+    <div className="min-h-screen bg-[#FFF7ED] text-[#2B160F] flex flex-col font-sans pb-12 selection:bg-[#F05A28] selection:text-white">
       {/* Sticky Countdown & Urgency Header - Only shown on final offer page */}
       {step === 6 && <HeaderBanner deadlineStr={offerDeadline} />}
 
@@ -158,36 +147,11 @@ export default function App() {
           <div className="w-full space-y-8 animate-fade-in">
             <QuizResult answers={answers} onScrollToOffer={handleScrollToOffer} />
             <div ref={offerRef}>
-              <OfferSection checkoutUrl={checkoutUrl} />
+              <OfferSection checkoutUrl={checkoutUrl} premiumCheckoutUrl={premiumCheckoutUrl} />
             </div>
           </div>
         )}
       </main>
-
-      {/* Cart Recovery Web Push System */}
-      <PushNotificationSystem
-        checkoutUrl={checkoutUrl}
-        hasStartedQuiz={step > 0}
-        hasCompletedQuiz={step === 6}
-      />
-
-      {/* Email Remarketing Automation Hub Drawer */}
-      <EmailRemarketingDrawer
-        isOpen={isEmailDrawerOpen}
-        onClose={() => setIsEmailDrawerOpen(false)}
-        checkoutUrl={checkoutUrl}
-      />
-
-      {/* Marketer & Developer Admin Control Bar */}
-      <AdminToolbar
-        checkoutUrl={checkoutUrl}
-        onUpdateCheckoutUrl={setCheckoutUrl}
-        offerDeadline={offerDeadline}
-        onUpdateOfferDeadline={setOfferDeadline}
-        onOpenEmailDrawer={() => setIsEmailDrawerOpen(true)}
-        onResetQuiz={handleResetQuiz}
-        currentStep={step}
-      />
     </div>
   );
 }
